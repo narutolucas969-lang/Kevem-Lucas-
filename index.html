@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Projetos - Curso</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a href="#exercicios">✨ Exercícios de Fixação</a>
+        <a href="#lol">🎮 LoL News</a>
+        <a href="#analytics">📊 Analytics Premium</a>
+    </nav>
+
+    <!-- =====================================================
+         SEÇÃO 1: EXERCÍCIOS DE FIXAÇÃO
+         ===================================================== -->
+    <section id="exercicios" class="secao-exercicios">
+        <header class="cabecalho-ex">
+            <h1>✨ Exercícios de Fixação</h1>
+        </header>
+
+        <main class="container-ex">
+            <div class="card-ex card-azul">
+                <h2>🔐 1 - Validador de Acesso</h2>
+                <div class="input-group-ex">
+                    <label for="idade">Idade:</label>
+                    <input type="number" id="idade" placeholder="Ex: 18">
+                </div>
+                <div class="input-group-ex checkbox-group-ex">
+                    <input type="checkbox" id="autorizacao">
+                    <label for="autorizacao">Possui autorização?</label>
+                </div>
+                <button onclick="validarAcesso()">Verificar Acesso</button>
+                <p id="resultado1" class="resultado-ex"></p>
+            </div>
+
+            <div class="card-ex card-roxo">
+                <h2>🛒 2 - Calculadora de Desconto</h2>
+                <div class="input-group-ex">
+                    <label for="valorCompra">Valor da Compra (R$):</label>
+                    <input type="number" id="valorCompra" placeholder="Ex: 450.00" step="0.01">
+                </div>
+                <button onclick="calcularDesconto()">Calcular Valor Final</button>
+                <p id="resultado2" class="resultado-ex"></p>
+            </div>
+
+            <div class="card-ex card-laranja">
+                <h2>📝 3 - Sistema de Notas</h2>
+                <div class="input-group-ex">
+                    <label for="nota1">Nota 1:</label>
+                    <input type="number" id="nota1" placeholder="0 a 10" step="0.1">
+                </div>
+                <div class="input-group-ex">
+                    <label for="nota2">Nota 2:</label>
+                    <input type="number" id="nota2" placeholder="0 a 10" step="0.1">
+                </div>
+                <div class="input-group-ex">
+                    <label for="nota3">Nota 3:</label>
+                    <input type="number" id="nota3" placeholder="0 a 10" step="0.1">
+                </div>
+                <button onclick="calcularMedia()">Calcular Média</button>
+                <p id="resultado3" class="resultado-ex"></p>
+            </div>
+
+            <div class="card-ex card-verde">
+                <h2>🎨 4 - Desafio do Tema</h2>
+                <div class="input-group-ex">
+                    <label for="horaAtual">Hora Atual (0 a 23):</label>
+                    <input type="number" id="horaAtual" placeholder="Ex: 14" min="0" max="23">
+                </div>
+                <button onclick="verificarTema()">Ativar Tema</button>
+                <p id="resultado4" class="resultado-ex"></p>
+            </div>
+        </main>
+    </section>
+
+    <!-- =====================================================
+         SEÇÃO 2: LOL NEWS
+         ===================================================== -->
+    <section id="lol" class="secao-lol">
+        <div class="lol-wrapper">
+
+            <header class="topo">
+                <h1 class="logo">LoL News</h1>
+                <div class="busca">
+                    <input type="text" id="busca-lol" placeholder="Pesquisar...">
+                </div>
+                <nav class="menu">
+                    <ul>
+                        <li><a href="#" class="filtro-lol ativo-lol" data-cat="todas">Início</a></li>
+                        <li><a href="#" class="filtro-lol" data-cat="campeonatos">Campeonatos</a></li>
+                        <li><a href="#" class="filtro-lol" data-cat="campeoes">Campeões</a></li>
+                        <li><a href="#" class="filtro-lol" data-cat="patch">Patch Notes</a></li>
+                    </ul>
+                </nav>
+            </header>
+
+            <main class="conteudo-principal">
+                <section class="manchete">
+                    <img src="212866ab61973092ac6bd9e5e68ae5a4b232c08f-1600x900.jpg" alt="Mundial de LoL">
+                    <div class="texto-manchete">
+                        <h2>Final do Mundial bate recorde histórico de audiência</h2>
+                        <p>A decisão emocionante deste ano superou todas as expectativas e quebrou os recordes anteriores de espectadores simultâneos.</p>
+                    </div>
+                </section>
+
+                <section class="outras-noticias" id="grid-lol">
+                    <div class="card" data-cat="campeoes" data-titulo="Nova temporada ranqueada começa">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80" alt="Jogo">
+                        <h3>Nova temporada ranqueada começa</h3>
+                        <p>Confira as mudanças no sistema de elos e as recompensas exclusivas deste ano.</p>
+                    </div>
+                    <div class="card" data-cat="patch" data-titulo="Novo patch chega aos servidores">
+                        <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=80" alt="Setup">
+                        <h3>Novo patch chega aos servidores</h3>
+                        <p>Veja os buffs e nerfs que vão mudar o meta do jogo na próxima semana.</p>
+                    </div>
+                    <div class="card" data-cat="campeonatos" data-titulo="Campeonato Brasileiro anuncia datas">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80" alt="Controle">
+                        <h3>Campeonato Brasileiro anuncia datas</h3>
+                        <p>A CBLOL divulgou o calendário oficial para a próxima temporada de competições.</p>
+                    </div>
+                    <div class="card" data-cat="patch" data-titulo="Riot anuncia novo modo de jogo">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=600&q=80" alt="Arena">
+                        <h3>Riot anuncia novo modo de jogo</h3>
+                        <p>O modo temporário chegará em breve com regras inéditas e recompensas para os jogadores.</p>
+                    </div>
+                </section>
+            </main>
+
+            <aside class="barra-lateral">
+                <h2>Mais Lidas</h2>
+                <ul id="lista-mais-lidas">
+                    <li><a href="#">Top 5 campeões para subir de elo</a></li>
+                    <li><a href="#">Vazamento de skins novas</a></li>
+                    <li><a href="#">Mudanças na selva</a></li>
+                    <li><a href="#">Guia de itens atualizados</a></li>
+                    <li><a href="#">Melhores suportes para o meta</a></li>
+                    <li><a href="#">Faker quebra novo recorde</a></li>
+                </ul>
+            </aside>
+
+            <footer class="rodape">
+                <p>Desenvolvido para a atividade prática.</p>
+            </footer>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SEÇÃO 3: ANALYTICS PREMIUM DASHBOARD
+         ===================================================== -->
+    <section id="analytics" class="secao-analytics">
+        <div class="app-container">
+
+            <aside class="sidebar">
+                <div class="logo-container">
+                    <div class="logo-icone-box">⚡</div>
+                    <span class="logo-texto">Analytics<span class="logo-ponto">.</span></span>
+                </div>
+
+                <div class="menu-grupo">
+                    <span class="menu-label">Menu Principal</span>
+                    <ul class="menu-lateral" id="menu-analytics">
+                        <li><a href="#" data-view="realtime"><span class="icone">📈</span> Tempo Real</a></li>
+                        <li><a href="#" data-view="publico"><span class="icone">👥</span> Público</a></li>
+                        <li><a href="#" data-view="aquisicao"><span class="icone">🎯</span> Aquisição</a></li>
+                        <li><a href="#" class="ativo" data-view="comportamento"><span class="icone">🛒</span> Comportamento</a></li>
+                        <li><a href="#" data-view="conversoes"><span class="icone">💰</span> Conversões</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="user-perfil">
+                        <div class="avatar">KL</div>
+                        <div class="user-info">
+                            <span class="user-name">Kevem Lucas</span>
+                            <span class="user-role">Administrador</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="conteudo-principal">
+                <header class="header">
+                    <div class="breadcrumb">Dashboard / <strong id="crumb-atual">Comportamento</strong></div>
+                    <div class="header-acoes">
+                        <a href="#" class="btn-icone" id="btn-sino" title="Notificações">🔔</a>
+                        <a href="#" class="btn-icone" id="btn-config" title="Configurações">⚙️</a>
+                        <button class="btn-primario" id="btn-exportar">Exportar Relatório</button>
+                    </div>
+                </header>
+
+                <div class="cabecalho-pagina">
+                    <h1 class="titulo-principal" id="titulo-analytics">Análise de Comportamento de Compra</h1>
+                    <p class="subtitulo" id="subtitulo-analytics">Acompanhe o funil de vendas e as interações dos usuários em tempo real.</p>
+                </div>
+
+                <div class="grade-cards">
+                    <div class="card card-destaque">
+                        <div class="card-topo">
+                            <span class="card-titulo">Sessões</span>
+                            <span class="badge-positivo">+12%</span>
+                        </div>
+                        <span class="card-valor" id="val-sessoes">945</span>
+                        <div class="card-progresso"><div class="progresso-fill" id="bar-sessoes" style="width: 85%;"></div></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-topo">
+                            <span class="card-titulo">Visualizou Produto</span>
+                        </div>
+                        <span class="card-valor" id="val-visualizou">496</span>
+                        <div class="card-progresso"><div class="progresso-fill" id="bar-visualizou" style="width: 50%;"></div></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-topo">
+                            <span class="card-titulo">Add. Carrinho</span>
+                        </div>
+                        <span class="card-valor" id="val-carrinho">134</span>
+                        <div class="card-progresso"><div class="progresso-fill" id="bar-carrinho" style="width: 20%;"></div></div>
+                    </div>
+
+                    <div class="card card-esmaecido">
+                        <div class="card-topo">
+                            <span class="card-titulo">Transações</span>
+                        </div>
+                        <span class="card-valor" id="val-transacoes">2</span>
+                        <div class="card-progresso"><div class="progresso-fill" id="bar-transacoes" style="width: 2%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="area-grafico">
+                    <div class="grafico-header">
+                        <h2 id="titulo-grafico">Funil de Conversão</h2>
+                        <span class="grafico-legenda">Últimos 30 dias</span>
+                    </div>
+
+                    <div class="grafico-container">
+                        <div class="grafico-barras" id="grafico-barras">
+                            <div class="coluna">
+                                <span class="barra-valor">945</span>
+                                <div class="barra" style="height: 85%;"></div>
+                                <span class="barra-label">Sessões</span>
+                            </div>
+                            <div class="coluna">
+                                <span class="barra-valor">496</span>
+                                <div class="barra" style="height: 45%;"></div>
+                                <span class="barra-label">Visualizou</span>
+                            </div>
+                            <div class="coluna">
+                                <span class="barra-valor">134</span>
+                                <div class="barra" style="height: 15%;"></div>
+                                <span class="barra-label">Carrinho</span>
+                            </div>
+                            <div class="coluna">
+                                <span class="barra-valor">41</span>
+                                <div class="barra" style="height: 5%;"></div>
+                                <span class="barra-label">Checkout</span>
+                            </div>
+                            <div class="coluna">
+                                <span class="barra-valor">2</span>
+                                <div class="barra" style="height: 2%;"></div>
+                                <span class="barra-label">Compra</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Toast global (usado pelo Analytics e LoL) -->
+    <div id="toast-global" class="toast-global"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
